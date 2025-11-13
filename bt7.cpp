@@ -2,27 +2,36 @@
 #include <string.h>
 int main () {
 	
-	char chareter1[100];
-	char chareter2[100];
-	
-    printf("Nhap chuoi thu nhat : ");
-    fgets(chareter1, sizeof(chareter1), stdin);
-    chareter1[strcspn(chareter1, "\n")] = '\0'; 
-    
-    printf("Nhap chuoi thu hai : ");
-    fgets(chareter2, sizeof(chareter2), stdin);
-    chareter2[strcspn(chareter2, "\n")] = '\0'; 
-    
-    char *p = strstr(chareter1,chareter2);
-    
-    if(p != NULL ) {
-    	printf (" B  co la chuoi cua A  ");
-	} else {
-		
-		printf (" B  khong la chuoi cua A  ");
-	}
-	
-	
-	
+    char A[200], B[100];
+    int found = 0;
+
+    printf("Nhap chuoi A: ");
+    fgets(A, sizeof(A), stdin);
+    A[strcspn(A, "\n")] = '\0'; 
+
+    printf("Nhap chuoi B: ");
+    fgets(B, sizeof(B), stdin);
+    B[strcspn(B, "\n")] = '\0';
+
+    int lenA = strlen(A);
+    int lenB = strlen(B);
+
+    for (int i = 0; i <= lenA - lenB; i++) {
+        int j;
+        for (j = 0; j < lenB; j++) {
+            if (A[i + j] != B[j]) {
+                break; 
+            }
+        }
+        if (j == lenB) {
+            found = 1;
+            break; 
+        }
+    }
+    if (found == 1)
+        printf("Co\n");
+    else
+        printf("Khong\n");
+
 	return 0;
 }
